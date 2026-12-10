@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackSplit &amp; Sprint Board — GHW Open Source Week</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <span class="badge">MLH GHW · Open Source Week</span>
+        <h1>HackSplit &amp; Sprint Board</h1>
+        <p class="subtitle">Team meal tip splitter &amp; hackathon milestone tracker</p>
+      </div>
+      <button id="themeToggle" class="btn-outline" type="button" aria-label="Toggle theme">
+        Light Mode
+      </button>
+    </header>
+
+    <main class="grid">
+      <section class="card" aria-labelledby="splitterHeading">
+        <h2 id="splitterHeading">Team Bill &amp; Tip Splitter</h2>
+        <div class="field-row">
+          <label for="billInput">Bill Amount ($)</label>
+          <input id="billInput" type="number" min="0" step="0.01" value="84.50" />
+        </div>
+        <div class="field-row">
+          <label for="tipSelect">Tip Percentage</label>
+          <div class="pill-group" id="tipPills">
+            <button type="button" class="pill" data-tip="10">10%</button>
+            <button type="button" class="pill active" data-tip="15">15%</button>
+            <button type="button" class="pill" data-tip="18">18%</button>
+            <button type="button" class="pill" data-tip="20">20%</button>
+          </div>
+          <input id="tipSelect" type="range" min="0" max="35" value="15" />
+          <span id="tipLabel" class="hint">Current tip: 15%</span>
+        </div>
+        <div class="field-row">
+          <label for="peopleInput">Hackathon Teammates</label>
+          <input id="peopleInput" type="number" min="1" max="20" value="4" />
+        </div>
+
+        <div class="results-box">
+          <div class="metric">
+            <span>Tip Total</span>
+            <strong id="tipAmount">$12.68</strong>
+          </div>
+          <div class="metric">
+            <span>Grand Total</span>
+            <strong id="totalAmount">$97.18</strong>
+          </div>
+          <div class="metric highlight">
+            <span>Each Hacker Pays</span>
+            <strong id="perPersonAmount">$24.29</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sprintHeading">
+        <h2 id="sprintHeading">Open Source Sprint Checklist</h2>
+        <form id="taskForm" class="task-form">
+          <input id="taskInput" type="text" maxlength="90" placeholder="Add a sprint task (e.g. Add CODEOWNERS)..." required />
+          <button type="submit" class="btn-primary">Add</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+        <div class="footer-bar">
+          <span id="progressText">3 of 4 completed</span>
+          <button id="exportBtn" type="button" class="btn-outline">Copy Markdown Summary</button>
+        </div>
+        <pre id="markdownPreview" class="md-preview"></pre>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

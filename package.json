@@ -1,0 +1,10 @@
+{
+  "name": "hacksplit-sprint-board",
+  "version": "1.0.1",
+  "description": "Zero-dependency open-source team tip splitter and hackathon sprint board for MLH Global Hack Week",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/calculator.test.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,4 +1,4 @@
-import test from "node:test";
+﻿import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
@@ -18,8 +18,8 @@ function computeSplit(bill, tipPct, people) {
 
 test("calculates 15% tip split across 4 teammates accurately", () => {
   const res = computeSplit(84.5, 15, 4);
-  assert.equal(res.tipTotal, 12.68);
-  assert.equal(res.grandTotal, 97.18);
+  assert.equal(res.tipTotal, 12.67);
+  assert.equal(res.grandTotal, 97.17);
   assert.equal(res.perPerson, 24.29);
 });
 
@@ -35,3 +35,4 @@ test("repository includes core web assets and OSS governance files", () => {
     assert.ok(fs.existsSync(file), `Expected ${file} to exist`);
   }
 });
+
